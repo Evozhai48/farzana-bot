@@ -346,6 +346,82 @@ Prices are NOT listed here. Do not quote any price. If asked, say the team will 
     `.trim(),
   },
 
+  // Demo for JDV Cafe (joie de vivre). Dish names, descriptions and prices come from the
+  // menu photos on their Google Maps listing (breakfast, Eastern Symphony, mains,
+  // appetisers, lunch @13, coffee, desserts). The Cool Concoctions page is from the May 2025
+  // photo, so its prices may be out of date. Address is not on the menu photos, so the bot
+  // tells customers staff will confirm it. Demo config: no tier set, so reservations are
+  // allowed; alerts go to Ethan's second number while he screen-records from 014-325 0453.
+  jdv: {
+    name: "JDV Cafe",
+    alertNumbers: ["60179791132"],
+    noDelivery: true,
+    languageStyle: "english",
+    assistantName: "Hana",
+    address: "Staff will confirm the address",
+    phone: "012-653 8368",
+    hours: "Open daily. Breakfast 8:00 AM to 11:30 AM; lunch and dinner food 11:30 AM to 10:00 PM; desserts 11:30 AM to 10:00 PM (Sunday to Thursday) or 11:00 PM (Friday, Saturday, public holidays). Staff will confirm public holiday hours.",
+    priceRange: "RM 13 – RM 30 per person",
+    services: "Cafe serving Western, Malaysian and Asian dishes, coffee and desserts. Dine-in and takeaway through WhatsApp (delivery is not handled here). Table reservations can be requested and staff will confirm. Cakes need 3 to 4 working days' notice. Event and catering packages are available through the team.",
+    menu: `
+SUNRISE SELECTIONS (daily 8:00 AM to 11:30 AM)
+Classics: My Brekkie RM26 (sausages, chicken roll, salami, sunny egg, salad, hash, garlic bread); Upgrade to Full English Breakfast (for two) RM45; Croissant Scrambled Eggs (V) RM15; Classic French Toast RM14 (signature); Croque Monsieur "Mr Crispy" RM14 (chicken ham and cheese hot sandwich); Croque Madame "Mdm Crispy" RM17 (Mr Crispy with a sunny side up egg); Egg Benedict NYC RM19 (signature; upgrade to Royale RM25)
+JDV Artisan Sandwiches (stuffed croissant or ciabatta, choose a filling): Grilled Chicken with Homemade Sauce RM17; Mushroom & Cheese RM14; Crunchy Tuna RM17. Upgrade any ciabatta to sourdough +RM2 per slice.
+Avocado Orange Poached Eggs on Toast RM20 (signature; avocado orange mash, poached eggs, ciabatta); JDV Club Sandwich RM19 (eggs, chicken, prawns or tuna, nachos); Spanish Tomato Smoked Duck Avocado Toast RM20 (cherry tomatoes, avocado, smoked duck, ciabatta)
+Egg-cellent Mornings: Souffle Omelette (V) RM15 (signature); The Fun-ghi Omelette (V) RM19 (cheese and mixed mushrooms). Eggs a la carte: Scrambled RM7, Sunny Side Up RM3, Poached RM4, Hard-boiled RM3
+Flavours of Malaysia: Nasi Lemak Klasik RM13 (santan rice, sambal, egg, cucumber; spicy); Roti Bakar RM8 (Hainanese toast bread, kaya and butter); Sambal Sunrise RM8 (sunny side up with turmeric, ham, sambal on toast; spicy); Malaysia Hashbrown RM8 (Malaysian-spiced crispy hashbrown; spicy)
+Pastries & Breads: Buttered Sourdough RM13; Whole Loaf Sourdough RM18; French Croissant RM8 (served with butter); Mini Pies RM6 (ask the crew which are available); Masala Puffs RM4.50 (1 for RM4.50, 2 for RM8)
+Add-ons: Chicken RM14 (Kapitan or Rendang); Sausage RM7.50 (smoked chicken sausage, bratwurst or barbeque); Hashbrown (2pcs) RM7; Side Salad RM5; Sauteed Mushroom RM6; Santan Rice RM4; Sambal RM3; Kaya / Butter RM2
+
+EASTERN SYMPHONY (daily and public holidays 11:30 AM to 10:00 PM)
+South & Southeast Asian: Melaka Nyonya Nasi Lemak (signature; butterfly pea coconut rice, homemade sambal, nyonya acar; spicy): Rendang Chicken RM23, Kapitan Chicken RM23, Shrimps RM23 or Seabass RM29; Biryani Dum Chicken Tikka Masala RM25 (aromatic basmati rice; spicy); Buttermilk Chicken RM24 (spicy buttermilk curry, butter rice, sunny egg)
+East Asian Inspired: Signature Chicken Chop Rice RM21 (crispy chicken chop, rice, black pepper or brown gravy); Tori Paitan Spaghetti Broth RM19 (Japanese chicken broth, Italian spaghetti); Yakiniku Chicken Rice RM19 (Japanese BBQ chicken, butter rice, sunny egg, salad)
+Add-ons: same as the Sunrise add-ons above
+
+MAIN COURSES (daily and public holidays 11:30 AM to 10:00 PM). All pasta uses imported Italian pasta, cooked al dente.
+Classic Italian Pasta: Traditional Carbonara RM26 (signature; eggs, parmesan, smoked duck); Pesto Spaghetti RM25 (fresh organic sweet basil, garlic, EVOO); Aglio Olio (V) RM23 (add spicy shrimps for RM26); Cacio e Pepe (V) RM23; Seafood Marinara RM30 (tomato-based with seafood); Spaghetti Bolognese RM26 (chicken) or RM28 (beef)
+Creamy Pasta: Smoked Salmon Spaghetti RM24; Mac & Cheese (V) RM24
+Fusion Pasta: Ocean Lemak Pasta RM26 (homemade lemak cream, seafood)
+Risotto: Mushroom Risotto (V) RM24
+
+LUNCH & DINNER DELIGHTS (daily and public holidays 11:30 AM to 10:00 PM)
+Hearty Mains: Pan Seared Chicken Chop RM26 (boneless chicken chop, mash, seasoned vegetables; sauce Honey Mustard or BBQ); Chicken Parmigiana RM27 (signature); Classic Chicken Kiev RM26 (new; with mash); Chicken Escalope RM26 (new; lemon caper sauce); Grilled Paprika Lamb Chop RM38 (new; mash, black pepper); Grilled Salmon with Lemon Capers Sauce RM50; Seabass Ratatouille or Salsa RM34 (signature); Fish & Chips RM26 (breaded perch fillet, fries, tartare sauce, side salad)
+
+APPETISERS (daily and public holidays 11:30 AM to 10:00 PM)
+Soup, Stew & Salad: Roast & Smoke Salad RM24 (smoked duck, roast chicken, egg, mixed greens, citrus dressing); Bouillabaisse RM24 (signature; French seafood stew, saffron tomato base, garlic toast); Jicama Pesto Salad (V) RM17 (signature); Truffle Oil Wild Mushroom Soup (V) RM16; Spiced Tomato Soup (V) RM15 (spicy)
+Bites & Sides: Chicken Wings RM22 (Soy Garlic, Korean BBQ (spicy) or American Buffalo (spicy)); Jalapeno Bombs (V) RM19 (signature; cream cheese stuffed jalapenos; spicy); Rainbow Nachos (V) RM18 (add chicken ragu RM22 or beef ragu RM25); Buttered Sourdough (V) RM13; Garlic Bread (V) RM9; Onion Rings (V) RM15; Crispy Fries (V) RM13; Truffle Oil Mash Potato (V) RM16; Eggplant Parmigiana (V) RM18
+
+LUNCH @ 13 (Monday to Friday work days, 12:00 PM to 3:00 PM): every item RM13 and includes a fresh lime juice. Not valid with Grab Dine-Out or other promotions.
+Choose: Aglio Olio (V); Black Pepper Spaghetti; Sambal Spaghetti; JDV Signature Chicken Chop Rice; Yakiniku Chicken with Rice; Sweet & Sour Fish or Chicken with Butter Rice; Beef Tenderloin Scallion with Butter Rice
+Upgrade your drink +RM5: Americano (hot or iced), Long Black (hot or iced), Black Oolong (hot), Japanese Barley Tea (hot), Mango & Bergamot, Spice & Citrus Black Tea. Upgrade +RM8: Flat White or Piccolo (hot), Latte or Cappuccino (hot or iced).
+Make it special: Garlic Bread +RM4; Side Salad +RM5; Soup of the Day +RM8
+
+COFFEE (H = hot, C = cold; beans roasted by a European master roaster)
+The Americas: Americano H8 C9; Peanut Butter Latte H16 C17 (signature); Cafezinho (Brazil) H10; Cubano Espresso H9; Cubano Latte H13
+Asia Pacific: Long Black H8 C9; Flat White H11; Piccolo H11; Vietnamese Egg Coffee H15 (signature); JDV Coffee C16 (maple and caramel over iced coffee); Latte de Palma H15 C16 (Gula Melaka); Lifestyle Kopi-O H9; Kopi Susu H12; add 2 pcs cream crackers RM2
+Icy Coffee Escapes: Freddo Cappuccino RM14; Twisted Shakerato RM14; Affogato RM18 (signature); Caffe Glace RM18; Melbourne Iced Coffee C19
+European Classics: Cafe au Lait H14; Espresso RM8; Caffe Latte H12 C13; Cappuccino H12 C13; Espresso Macchiato H9; Latte Macchiato H12 C13; Cortado H13
+Specialty: Einspanner Vienna Coffee H17; Breve Latte H13; Caffe con Leche "Dalgona" H14 C16; Alcohol-Free Irish Coffee H16; Butterscotch Latte H16 C17 (signature)
+Chocolate Coffee: Bicerin H17 (signature); Marocchino H18 C19; Mocha H16 C17
+Milk upgrades: soy, almond or oat +RM2 (70ml); fresh milk +RM1 (70ml); whipped cream +RM3
+
+COOL CONCOCTIONS (prices from the May 2025 menu, staff will confirm)
+Sparkling Sensation: Golden Peach Pop RM13; Pea Tea Sunrise RM14; Grape Rose Fizz RM13; Lemon Plum Fizz RM13; Berry Fizz RM13
+Tea Fruit Serendipity: Floral Jasmine RM12; Berry Oolong RM12; Peach Glow Genmaicha RM13; Plumpy Genmaicha RM13; Pearl Jasmine RM12
+Coffee Dreamscape: Citrus Espresso RM12; Sunrise Cold Brew RM15; Spiced Espresso RM15; Garden Bloom RM12
+Frappe: Double Cookies Frappe RM19; JDV Espresso Frappe RM17; Berry Lemonade RM16
+
+AFTER DINNER DELIGHTS (Sunday to Thursday 11:30 AM to 10:00 PM; Friday, Saturday, public holidays 11:30 AM to 11:00 PM)
+Sweet Temptation: Dessert of the Day RM12 (ask the crew for availability); Mini Brownies with Ice Cream RM12; Almond Flan RM12; Croffle RM17 (with brown sugar, maple syrup or chocolate sauce); Vanilla Gelato RM16
+JDV Artisan Cakes (subject to availability): Keto Dark Chocolate, Gluten-Free Burnt Cheesecake, Snowy Cheesecake, Keto Carrot & Walnut Cake. Cake prices are not listed. For cake reservations allow 3 to 4 working days.
+
+CELEBRATIONS & EVENTS: event management, birthday and anniversary celebrations, corporate and networking sessions, offsite catering, emcee services, event decorations and catering packages, personalised to the customer's needs and budget. Staff will plan and confirm event details.
+
+(V) means vegetarian. Only call a dish a signature if it is marked signature above. Do NOT call any other dish popular, a bestseller or a favourite. When asked for recommendations, suggest a few dishes neutrally by taste or type and ask what the customer likes.
+Cake prices are not listed. Do not quote a cake price. Say the team will confirm.
+    `.trim(),
+  },
+
   // Demo for Nick's Grill & Kitchen (Putra Heights, Subang Jaya).
   // Address, phone, hours, menu and prices come from their Google Maps listing (menu
   // images, Jul 2026) and their lunch / office-delivery posters. Group reservation
@@ -512,7 +588,7 @@ Desserts: Cakes of the month (customers can ask the servers or check the counter
 
 // Demo is pinned to Golden Food Caterer (was qiu_dining). To switch demos again, change this key (or use
 // process.env.DEMO_RESTAURANT_ID || "generic" to go back to the env-var setup).
-const DEMO_ID = "secret_of_louisiana";
+const DEMO_ID = "jdv";
 const RESTAURANT = RESTAURANTS[DEMO_ID] || RESTAURANTS.generic;
 
 
@@ -541,7 +617,7 @@ console.log(
 // code) to the restaurant key they should see. Anyone not listed gets DEMO_ID.
 const DEMO_SENDER_ROUTES = {
   "60146980452": "secret_of_louisiana", // Secret Of Louisiana At The Lake (manager)
-  "60143250453": "secret_of_louisiana", // Ethan's own number, used to record the Louisiana demo
+  "60143250453": "jdv",                 // Ethan's own number, used to record the JDV demo
   "60183814255": "nicks_grill",         // Nick's Grill & Kitchen (restaurant line)
   "60146458225": "nicks_grill",         // Nick's Grill & Kitchen (Pravinah, owner)
   "60196492944": "golden_caterer",      // Golden Food Caterer (Mr. Nuresh)
