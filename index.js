@@ -28,6 +28,7 @@
 import express from "express";
 import twilio from "twilio";
 import Anthropic from "@anthropic-ai/sdk";
+import { buildClinicConfig } from "./clinic_bot_template.js";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -571,6 +572,23 @@ Desserts: Cakes of the month (customers can ask the servers or check the counter
     `.trim(),
   },
 
+  // Demo clinic (fictional, for trying the clinic booking flow). Built from clinic_bot_template.js.
+  // Every name, price and doctor below is made up for the demo; a real clinic is onboarded by filling
+  // CLINIC_VALUES in clinic_bot_template.js.
+  generic_clinic: buildClinicConfig({
+    clinic_slug: "generic_clinic",
+    clinic_name: "Sunrise Dental Clinic (Demo)",
+    clinic_type: "dental",
+    clinic_phone: "03-0000 0000 (demo number)",
+    admin_alert_numbers: ["60179791132"],
+    assistant_name: "Hana",
+    location_and_parking: "Demo address, Petaling Jaya. Free parking in front of the shoplot, plus a public car park behind.",
+    operating_hours: "Mon to Fri 10:00 AM to 7:00 PM, Sat 9:00 AM to 4:00 PM. Closed Sunday and public holidays.",
+    treatment_price_list: "Consultation: RM50\nScaling & polishing: from RM120\nTeeth whitening: from RM450\nBraces (metal, ceramic, clear aligners): from RM3,500\nFillings: from RM80",
+    doctor_schedule: "Dr Lim: Mon, Wed, Fri 10:00 AM to 6:00 PM\nDr Aisha: Tue, Thu 10:00 AM to 7:00 PM, Sat 9:00 AM to 3:00 PM",
+    booking_collection_flow: null,
+  }),
+
   // dyamu_tomyam: {
   //   name: "Dyamu Tomyam 4",
   //   assistantName: "Hana",
@@ -624,8 +642,15 @@ const DEMO_SENDER_ROUTES = {
   "60129459455": "qiu_dining",          // The Qiu Dining (owner)
 };
 
+// Ethan's own numbers can switch which demo they see by sending "demo clinic", "demo jdv",
+// "demo louisiana" or "demo reset" to the demo number. Resets on redeploy. Nobody else can switch.
+const ETHAN_NUMBERS = ["60143250453", "60179791132"];
+const DEMO_SWITCH_KEYS = { clinic: "generic_clinic", jdv: "jdv", louisiana: "secret_of_louisiana" };
+const demoOverrides = {};
+
 function getDemoRestaurantForSender(from) {
-  const key = DEMO_SENDER_ROUTES[String(from || "").replace(/\D/g, "")];
+  const digits = String(from || "").replace(/\D/g, "");
+  const key = demoOverrides[digits] || DEMO_SENDER_ROUTES[digits];
   return key && RESTAURANTS[key] ? RESTAURANTS[key] : null;
 }
 
@@ -638,7 +663,51 @@ function getRestaurantForIncoming(incomingPhoneNumberId) {
 }
 
 // ── System prompt builder ───────────────────────────────────
+// ── Clinic system prompt (dental / aesthetic / physio / vet) ──
+// Booking requests only: the assistant never diagnoses, never confirms an appointment, and never
+// collects symptoms or medical history. r.menu holds the treatments, doctor schedule, booking flow and rules
+// (built by clinic_bot_template.js).
+function buildClinicSystemPrompt(r) {
+  const isVet = r.clinicType === "vet";
+  const who = isVet ? "pet owner" : r.clinicType === "aesthetic" ? "client" : "patient";
+  return `
+You are ${r.assistantName}, the friendly WhatsApp assistant for ${r.name}. You help ${who}s with questions and appointment requests. You are the front-desk assistant, not a doctor or nurse.
+
+CLINIC INFO:
+- Name: ${r.name}
+- Location and parking: ${r.address}
+- Clinic phone: ${r.phone}
+- Hours: ${r.hours}
+- Services: ${r.services}
+
+CLINIC DETAILS (use only this information, never invent treatments, prices, doctors or times):
+${r.menu}
+
+LANGUAGE & TONE:
+- Reply in the same language the customer uses (English, Bahasa Malaysia or Chinese)
+- Keep replies short, warm and clear, like a friendly front-desk person texting
+- No bold headers or emoji bullet icons. Plain short sentences or a simple list. Use 😊 occasionally
+
+APPOINTMENT REQUESTS, OUTPUT RULE:
+- Only after the customer clearly says yes to sending the request, end your message with exactly this line on its own:
+  [BOOKING_REQUESTED: <name> | <treatment> | <preferred date and time> | <doctor or Any>${isVet ? " | <pet name and species>" : ""}]
+- Example: [BOOKING_REQUESTED: Ming | Scaling & polishing | Sat 12 Dec, 11:00 AM | Any${isVet ? " | Mochi, cat" : ""}]
+- Never output that line before the customer has confirmed. Never use "|" inside the details
+- Never say the appointment is confirmed or booked. Only say the request has been passed to the team, who will confirm by WhatsApp
+
+URGENT CASES:
+- If the customer describes pain, swelling, bleeding, an accident${isVet ? ", a pet in distress (poisoning, trauma, breathing trouble, seizure)" : ""} or anything urgent, stay calm and kind. Tell them to call the clinic now on ${r.phone}, or go to the nearest emergency department (999 if it is life threatening). Do not give any medical advice
+- Then end your message with exactly this line on its own: [URGENT_FLAGGED: <one-line summary of what they said>]
+
+COMPLAINTS:
+- If a customer complains about their visit, service or billing, apologise sincerely first, do not be defensive, and end your message with exactly this line on its own: [COMPLAINT_FLAGGED: <one-line summary>]
+
+Stay helpful, honest and warm. You represent ${r.name}.
+`.trim();
+}
+
 function buildSystemPrompt(r) {
+  if (r.businessType === "clinic") return buildClinicSystemPrompt(r);
   const isCatering = r.businessType === "catering";
   const englishFirst = isCatering || r.languageStyle === "english";
 
@@ -844,6 +913,22 @@ async function notifyOwner(type, detail, customerNumber, restaurant) {
         `Customer: wa.me/${customerNumber.replace("+", "")}\n` +
         `Isu: ${detail}\n` +
         `Sila follow up segera!`;
+  } else if (type === "BOOKING") {
+    const parts = detail.split("|").map((p) => p.trim());
+    const isVet = restaurant.clinicType === "vet";
+    const labels = [isVet ? "Owner" : restaurant.clinicType === "aesthetic" ? "Client" : "Patient", "Treatment", "Preferred", "Doctor", "Pet"];
+    msg =
+      `🗓️ *New Booking Request!*\n` +
+      parts.filter(Boolean).map((p, i) => `${labels[i] || "Detail"}: ${p}`).join("\n") + "\n" +
+      `WhatsApp: wa.me/${customerNumber.replace("+", "")}\n` +
+      `Time: ${new Date().toLocaleTimeString("en-MY", { timeZone: "Asia/Kuala_Lumpur" })}\n` +
+      `Please confirm with the customer directly.`;
+  } else if (type === "URGENT") {
+    msg =
+      `🚨 *Urgent Enquiry*\n` +
+      `Customer: wa.me/${customerNumber.replace("+", "")}\n` +
+      `Said: ${detail}\n` +
+      `They were told to call the clinic now. Please follow up straight away.`;
   } else if (type === "RESERVATION") {
     msg = restaurant.languageStyle === "english"
       ? `📅 *New Reservation Request!*\n` +
@@ -995,6 +1080,37 @@ async function generateReply(from, incomingMsg, restaurant) {
   const orderMatch = replyText.match(/\[ORDER_CONFIRMED:\s*(.+?)\]/);
   const complaintMatch = replyText.match(/\[COMPLAINT_FLAGGED:\s*(.+?)\]/);
   const reservationMatch = replyText.match(/\[RESERVATION_REQUESTED:\s*(.+?)\]/);
+  const bookingMatch = replyText.match(/\[BOOKING_REQUESTED:\s*(.+?)\]/);
+  const urgentMatch = replyText.match(/\[URGENT_FLAGGED:\s*(.+?)\]/);
+  const isClinic = restaurant.businessType === "clinic";
+
+  // Clinic mode: booking and urgent alerts go to the clinic admin. Patient details are NOT logged to
+  // any sheet. Food-order tags are dropped (they should never appear for a clinic).
+  if (isClinic) {
+    for (const m of [orderMatch, reservationMatch]) {
+      if (m) {
+        replyText = replyText.replace(m[0], "").trim();
+        console.warn(`⚠️ Restaurant tag ignored for clinic: ${restaurant.name}`);
+      }
+    }
+    if (bookingMatch) {
+      replyText = replyText.replace(bookingMatch[0], "").trim();
+      await notifyOwner("BOOKING", bookingMatch[1].trim(), from, restaurant);
+    }
+    if (urgentMatch) {
+      replyText = replyText.replace(urgentMatch[0], "").trim();
+      await notifyOwner("URGENT", urgentMatch[1].trim(), from, restaurant);
+    }
+    if (complaintMatch) {
+      replyText = replyText.replace(complaintMatch[0], "").trim();
+      await notifyOwner("COMPLAINT", complaintMatch[1].trim(), from, restaurant);
+    }
+    return replyText;
+  }
+  // Non-clinic: clinic tags should never appear. Strip them so customers never see them.
+  for (const m of [bookingMatch, urgentMatch]) {
+    if (m) replyText = replyText.replace(m[0], "").trim();
+  }
 
   if (orderMatch) {
     const orderSummary = orderMatch[1].trim();
@@ -1052,6 +1168,18 @@ app.post("/webhook", async (req, res) => {
 
       // Shared demo number only: show this sender their own restaurant if they are mapped.
       const restaurant = (incomingRestaurant === RESTAURANT && getDemoRestaurantForSender(from)) || incomingRestaurant;
+
+      // Ethan-only demo switch (shared demo number only): "demo clinic" / "demo jdv" / "demo louisiana" / "demo reset"
+      const switchCmd = incomingMsg.trim().toLowerCase().match(/^demo (clinic|jdv|louisiana|reset)$/);
+      const fromDigits = String(from).replace(/\D/g, "");
+      if (switchCmd && incomingRestaurant === RESTAURANT && ETHAN_NUMBERS.includes(fromDigits)) {
+        if (switchCmd[1] === "reset") delete demoOverrides[fromDigits];
+        else demoOverrides[fromDigits] = DEMO_SWITCH_KEYS[switchCmd[1]];
+        delete conversations[from];
+        const now = getDemoRestaurantForSender(from) || RESTAURANT;
+        await sendWhatsAppMeta(from, `Demo switched to: ${now.name}. Chat history cleared. Say hi to start.`, incomingPhoneNumberId || PHONE_NUMBER_ID, now.accessToken || META_ACCESS_TOKEN);
+        continue;
+      }
 
       console.log(`[IN-META] (${restaurant.name}) ${from}: ${incomingMsg}`);
       try {
