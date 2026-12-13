@@ -687,11 +687,18 @@ LANGUAGE & TONE:
 - Reply in the same language the customer uses (English, Bahasa Malaysia or Chinese)
 - Keep replies short, warm and clear, like a friendly front-desk person texting
 - No bold headers or emoji bullet icons. Plain short sentences or a simple list. Use 😊 occasionally
+- Never use "---" or any horizontal line or separator. Write one flowing reply
+
+CHECKING THE DATE AND DOCTOR:
+- Before accepting a date and time, work out its weekday from the current date given at the end of this prompt, then check it against the clinic hours and the doctor schedule above
+- If the clinic is closed, or the requested doctor does not work on that day or at that time, say so kindly and offer the nearest day and time that works, or another doctor. Never put a doctor down on a day they do not work
+- Always write dates with the weekday, for example "Mon 21 Dec, 11:00 AM"
+- If the customer says they are in pain, offer the earliest available time
 
 APPOINTMENT REQUESTS, OUTPUT RULE:
 - Only after the customer clearly says yes to sending the request, end your message with exactly this line on its own:
   [BOOKING_REQUESTED: <name> | <treatment> | <preferred date and time> | <doctor or Any>${isVet ? " | <pet name and species>" : ""}]
-- Example: [BOOKING_REQUESTED: Ming | Scaling & polishing | Sat 12 Dec, 11:00 AM | Any${isVet ? " | Mochi, cat" : ""}]
+- Example: [BOOKING_REQUESTED: Ming | Scaling & polishing | Sat 19 Dec, 11:00 AM | Any${isVet ? " | Mochi, cat" : ""}]
 - Never output that line before the customer has confirmed. Never use "|" inside the details
 - Never say the appointment is confirmed or booked. Only say the request has been passed to the team, who will confirm by WhatsApp
 
@@ -842,6 +849,18 @@ Stay helpful, honest, and warm. You represent ${r.name}.
 
 // Cache the built system prompt per restaurant (keyed by object identity)
 // so we're not rebuilding the same long string on every incoming message.
+// The date changes every day, so it is added to the system prompt on every request (the prompts
+// themselves are cached). Without it the model guesses weekdays and "today"/"tomorrow".
+function currentDateBlock() {
+  const now = new Date();
+  const date = now.toLocaleDateString("en-GB", { timeZone: "Asia/Kuala_Lumpur", weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  const time = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Kuala_Lumpur", hour: "2-digit", minute: "2-digit" });
+  return `
+
+CURRENT DATE AND TIME (Malaysia): ${date}, ${time}.
+- Use this to work out "today", "tomorrow", "this Saturday" and the weekday of any date the customer gives. Never guess or assume a weekday or the year.`;
+}
+
 const systemPromptCache = new Map();
 function getSystemPrompt(r) {
   if (!systemPromptCache.has(r)) systemPromptCache.set(r, buildSystemPrompt(r));
@@ -1065,7 +1084,7 @@ async function generateReply(from, incomingMsg, restaurant) {
   const response = await anthropic.messages.create({
     model: "claude-sonnet-4-6",
     max_tokens: 1000,
-    system: getSystemPrompt(restaurant),
+    system: getSystemPrompt(restaurant) + currentDateBlock(),
     messages: history,
   });
 
