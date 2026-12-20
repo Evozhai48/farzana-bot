@@ -440,7 +440,7 @@ Cake prices are not listed. Do not quote a cake price. Say the team will confirm
     phone: "our outlet",
     hours: "Open daily, 11:00 AM to 12:00 AM (midnight).",
     priceRange: "Most single dishes RM 12 – RM 30; whole fish RM 55",
-    services: "Thai restaurant. Dine-in and takeaway through WhatsApp (delivery is not handled here). Table reservations: the assistant collects date, time, name, number of guests and contact number, the outlet manager confirms the booking, and tables are held for 15 minutes. The group has several outlets; this assistant is for the Sunway Mentari outlet.",
+    services: "Thai restaurant. Dine-in and takeaway through WhatsApp (delivery is not handled here). Table reservations: the assistant collects name, date, time and number of guests (the customer's WhatsApp number comes with the request), the outlet manager confirms the booking, and tables are held for 15 minutes. The group has several outlets; this assistant is for the Sunway Mentari outlet.",
     menu: `
 Prices are in RM and are not inclusive of SST and tax. Photos on the menu are for illustration only. Chef's recommendation is marked "chef's rec". Spice level: (spicy), (hot), (extra hot).
 
@@ -494,6 +494,14 @@ Drinks: Lime Juice 803; Pandan Drink 807; Lemongrass 806; Watermelon Juice 810; 
 The full menu also has set meals, set with rice, omelettes and more fried rice and noodle dishes that are not listed here. If asked, say the team will confirm what is available and the price.
 For any item with no price above: say the team will confirm the price, never guess one. When totalling an order, add up only the priced items and say the team will confirm the final total.
 If asked about something not listed anywhere, say the team will confirm what is available and the price. Do not invent dishes or prices.
+
+HOUSE RULES FOR THIS RESTAURANT
+- Ask "spicy or not spicy?" only for savoury dishes (rice, noodles, soups, stir-fries, salads, fish, appetizers). Never ask it for drinks, desserts, white rice or fried egg.
+- Prices are before SST and tax. If you give a total, say it is before SST and tax and that the team will confirm the final bill.
+- Halal status, ingredients, allergens (peanuts, shellfish and so on), portion sizes and waiting times are not on the menu. Never guess them. Say the team will confirm. Do not say the food is halal or not halal.
+- Reservations are only for 11:00 AM to 12:00 AM. If the customer asks for a time outside opening hours, say we are not open then and offer a time within opening hours. For groups of 10 or more, still take the request and say staff will check if the group can be seated. When the request is passed on, tell the customer tables are held for 15 minutes.
+- To change or cancel an existing reservation: you cannot do it yourself, so say you will pass it to staff. Collect the name, the original date and time, and the change, then end with [RESERVATION_REQUESTED: CHANGE or CANCEL - <name>, <pax> pax, <original date time> to <new date time, or cancelled>].
+- Takeaway pre-orders for a later pickup time are fine: take the order and the pickup time, and put the pickup time in the [ORDER_CONFIRMED: ...] line.
     `.trim(),
   },
 
