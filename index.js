@@ -423,6 +423,74 @@ Cake prices are not listed. Do not quote a cake price. Say the team will confirm
     `.trim(),
   },
 
+  // Demo for Sun Thai Food (Sunway Mentari outlet; the group runs a few branches).
+  // Dish names, codes and prices come from the menu photos on their Google Maps listing
+  // (Oct 2025 menu: Top 10, Rice, Appetizer, Salad, Chicken & Beef, Fish, Noodle, Mama Mee).
+  // Hours, reservation form details and the 15-minute table hold come from their WhatsApp
+  // Business greeting. The full menu also has soups, vegetables, desserts and more drinks that
+  // are not in the photos, so the bot says the team will confirm anything not listed. Phone and
+  // exact address are not set. Demo config: no tier set, so reservations are allowed; alerts go
+  // to Ethan's second number while he screen-records from 014-325 0453.
+  sun_thai: {
+    name: "Sun Thai Food",
+    alertNumbers: ["60179791132"],
+    noDelivery: true,
+    languageStyle: "english",
+    assistantName: "Hana",
+    address: "Sunway Mentari (staff will confirm the exact address)",
+    phone: "our outlet",
+    hours: "Open daily, 11:00 AM to 12:00 AM (midnight).",
+    priceRange: "Most single dishes RM 12 – RM 30; whole fish RM 55",
+    services: "Thai restaurant. Dine-in and takeaway through WhatsApp (delivery is not handled here). Table reservations: the assistant collects date, time, name, number of guests and contact number, the outlet manager confirms the booking, and tables are held for 15 minutes. The group has several outlets; this assistant is for the Sunway Mentari outlet.",
+    menu: `
+Prices are in RM and are not inclusive of SST and tax. Photos on the menu are for illustration only. Chef's recommendation is marked "chef's rec". Spice level: (spicy), (hot), (extra hot).
+
+TOP 10 RECOMMENDED
+Tom Yum Soup (chef's rec, spicy), small or big: Mixed chicken and seafood 001 S RM32.00 / 002 B RM52.00; Chicken 003 S RM28.00 / 004 B RM48.00; Seafood 005 S RM32.00 / 006 B RM52.00
+Steam Siakap Garlic Lemon 060 RM55.00 (chef's rec, extra hot); Pad Thai 100 RM17.90 (chef's rec); Pad Kra Pao with Rice 090 RM14.90 (chef's rec, spicy); Mango Sticky Rice 120 RM12.00 (chef's rec)
+Drinks: Thai Coke 850 RM8.90 (chef's rec); Thai Coconut 808 RM9.90 (chef's rec); Thai Milk Tea 801 RM7.90 (chef's rec); Thai Green Milk Tea 802 RM7.90 (chef's rec); Mango Ice Blended 830 RM10.90 (chef's rec)
+
+RICE
+Tom Yum Fried Rice (Seafood) 080 RM13.90 (chef's rec, spicy); Salted Fish Fried Rice 082 RM13.90; Thai Belacan Fried Rice 083 RM18.90 (spicy); Seafood Fried Rice 084 RM16.90; Pineapple Fried Rice (Seafood) 081 RM17.90 (chef's rec)
+Stir Fried Petai Chicken with Rice 096 RM14.90 (spicy)
+Pad Kra Pao with Rice (chef's rec, spicy): Chicken 090 RM14.90, Beef 091 RM15.90
+Pad Kreng Keng with Rice (chef's rec, spicy): Chicken 092 RM14.90, Beef 093 RM15.90
+Fried Garlic Chicken or Beef with Rice: Chicken 094 RM14.90, Beef 095 RM15.90
+Thai Sauce Chicken Chop or Fish Fillet with Rice (new): Chicken 097 RM14.90, Fish Fillet 098 RM15.90
+Sweet & Sour Chicken Chop or Fish Fillet with Rice (new, spicy): Chicken 099 RM14.90, Fish Fillet 109 RM15.90
+Add-ons: White Rice 126 RM3.00; Fried Egg 127 RM2.00
+
+APPETIZER
+Thai Fish Cake 114 RM11.90; Thai Style Appetizer Platter 116 RM34.90 (chef's rec); Fried Spring Roll 110 RM11.90; Pandan Chicken 111 RM19.90 (chef's rec); Thai Prawn Cake 113 RM26.90 (chef's rec); Chicken Wing 112 RM15.90; Fried Tofu with Thai Sauce 115 RM11.90 (spicy); Joo Prawn Filling 118 RM29.90 (new); Joo Crab Filling 117 RM32.90 (new)
+
+SALAD
+Mango Salad 070 RM15.90 (spicy); Mango Salad (Catfish) 071 RM18.90 (spicy); Salad (Mixed Seafood) 072 RM22.90 (spicy)
+
+CHICKEN & BEEF
+Tom Kha Gai Chicken 007 RM19.00; Green Curry Chicken 008 RM22.90 (chef's rec, spicy); Pad Kra Pao Chicken with Century Egg 048 RM18.90 (chef's rec, spicy)
+Pad Kra Pao (chef's rec, spicy): Chicken 040 RM17.90, Beef 041 RM18.90
+Pad Kreng Keng (chef's rec, spicy): Chicken 042 RM17.90, Beef 043 RM18.90
+Stir Fried Chicken with Cashew Nut 044 RM17.90 (spicy); Fried Garlic Chicken 045 RM17.90 (chef's rec); Fried Garlic Beef 046 RM18.90
+Stir Fried Chicken with Thai Sauce 049 RM21.90 (new, spicy); Thai Sauce Chicken Chop 171 RM21.90 (spicy); Sweet and Sour Chicken Chop 173 RM21.90 (spicy)
+Cassovoled Glass Noodle Stir Mix with Chicken 180 RM18.90 (new, hot); Cassovoled Glass Noodle Stir Mix with Beef 181 RM19.90 (new, hot)
+
+FISH (siakap dishes are whole fish)
+Steam Siakap Garlic Lemon 060 RM55.00 (chef's rec, extra hot); Steam Siakap Tecau 066 RM55.00 (new)
+Deep Fried Siakap RM55.00 each: Thai Chilli Sauce 061 (chef's rec, spicy); Mango Salad 062 (chef's rec, hot); Fish Sauce 063; Kaeng Som 064 (extra hot); Thai Sweet & Sour 065 (chef's rec, spicy); Spicy Soy Sauce 069 (new, spicy)
+Stir Fried Dory Fish with Thai Sauce 067 RM21.90 (new, spicy); Ming Pla 068 RM65.00 (new, spicy); Thai Sauce Fish Fillet 170 RM21.90 (spicy); Sweet and Sour Fish Fillet 172 RM21.90
+
+NOODLE
+Stir Fried Glass Noodle with Tom Yum (Seafood) 104 RM22.90 (chef's rec, spicy); Stir Fried Glass Noodle with Seafood 105 RM19.90; Thai Green Curry Laksa 103 RM25.90 (chef's rec, spicy); Pad Thai (Seafood) 100 RM17.90 (chef's rec); Pad See Ew 102 RM17.90 (chef's rec); Rad Na (Seafood) 101 RM14.90
+Tofu Soup with Glass Noodle: Small 107 RM12.90, Big 108 RM14.90; Tom Yum Soup Glass Noodle (Chicken) 106 RM17.90 (chef's rec, spicy)
+
+MAMA MEE
+Combo Seafood Chicken Meat Ball 133 RM26.90 (chef's rec, spicy); Chicken Meat Ball 130 RM18.90 (spicy); Seafood 131 RM22.90 (spicy); Fish Ball & Chicken Meat Ball 132 RM21.90 (spicy)
+
+Only call a dish a chef's recommendation if it is marked above. Do NOT call any other dish popular, a bestseller or a favourite. When asked for recommendations, suggest a few dishes neutrally by taste or type and ask what the customer likes.
+This menu does not list soups other than the ones above, vegetable dishes, desserts other than Mango Sticky Rice, or other drinks. If asked about something not listed, say the team will confirm what is available and the price. Do not invent dishes or prices.
+    `.trim(),
+  },
+
   // Demo for Nick's Grill & Kitchen (Putra Heights, Subang Jaya).
   // Address, phone, hours, menu and prices come from their Google Maps listing (menu
   // images, Jul 2026) and their lunch / office-delivery posters. Group reservation
@@ -606,7 +674,7 @@ Desserts: Cakes of the month (customers can ask the servers or check the counter
 
 // Demo is pinned to Golden Food Caterer (was qiu_dining). To switch demos again, change this key (or use
 // process.env.DEMO_RESTAURANT_ID || "generic" to go back to the env-var setup).
-const DEMO_ID = "jdv";
+const DEMO_ID = "sun_thai";
 const RESTAURANT = RESTAURANTS[DEMO_ID] || RESTAURANTS.generic;
 
 
@@ -635,7 +703,7 @@ console.log(
 // code) to the restaurant key they should see. Anyone not listed gets DEMO_ID.
 const DEMO_SENDER_ROUTES = {
   "60146980452": "secret_of_louisiana", // Secret Of Louisiana At The Lake (manager)
-  "60143250453": "jdv",                 // Ethan's own number, used to record the JDV demo
+  "60143250453": "sun_thai",            // Ethan's own number, used to record the Sun Thai demo
   "60183814255": "nicks_grill",         // Nick's Grill & Kitchen (restaurant line)
   "60146458225": "nicks_grill",         // Nick's Grill & Kitchen (Pravinah, owner)
   "60196492944": "golden_caterer",      // Golden Food Caterer (Mr. Nuresh)
@@ -645,7 +713,7 @@ const DEMO_SENDER_ROUTES = {
 // Ethan's own numbers can switch which demo they see by sending "demo clinic", "demo jdv",
 // "demo louisiana" or "demo reset" to the demo number. Resets on redeploy. Nobody else can switch.
 const ETHAN_NUMBERS = ["60143250453", "60179791132"];
-const DEMO_SWITCH_KEYS = { clinic: "generic_clinic", jdv: "jdv", louisiana: "secret_of_louisiana" };
+const DEMO_SWITCH_KEYS = { clinic: "generic_clinic", jdv: "jdv", louisiana: "secret_of_louisiana", sunthai: "sun_thai" };
 const demoOverrides = {};
 
 function getDemoRestaurantForSender(from) {
@@ -1188,8 +1256,8 @@ app.post("/webhook", async (req, res) => {
       // Shared demo number only: show this sender their own restaurant if they are mapped.
       const restaurant = (incomingRestaurant === RESTAURANT && getDemoRestaurantForSender(from)) || incomingRestaurant;
 
-      // Ethan-only demo switch (shared demo number only): "demo clinic" / "demo jdv" / "demo louisiana" / "demo reset"
-      const switchCmd = incomingMsg.trim().toLowerCase().match(/^demo (clinic|jdv|louisiana|reset)$/);
+      // Ethan-only demo switch (shared demo number only): "demo clinic" / "demo jdv" / "demo louisiana" / "demo sunthai" / "demo reset"
+      const switchCmd = incomingMsg.trim().toLowerCase().match(/^demo (clinic|jdv|louisiana|sunthai|reset)$/);
       const fromDigits = String(from).replace(/\D/g, "");
       if (switchCmd && incomingRestaurant === RESTAURANT && ETHAN_NUMBERS.includes(fromDigits)) {
         if (switchCmd[1] === "reset") delete demoOverrides[fromDigits];
