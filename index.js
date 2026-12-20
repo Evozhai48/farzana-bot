@@ -425,10 +425,9 @@ Cake prices are not listed. Do not quote a cake price. Say the team will confirm
 
   // Demo for Sun Thai Food (Sunway Mentari outlet; the group runs a few branches).
   // Dish names, codes and prices come from the menu photos on their Google Maps listing
-  // (Oct 2025 menu: Top 10, Rice, Appetizer, Salad, Chicken & Beef, Fish, Noodle, Mama Mee).
+  // (Oct 2025 menu: Top 10, Rice, Appetizer, Salad, Chicken & Beef, Fish, Noodle, Mama Mee). Extra vegetables, soups, desserts and drinks come from their Foodpanda listing without prices, because Foodpanda prices run higher than in-store.
   // Hours, reservation form details and the 15-minute table hold come from their WhatsApp
-  // Business greeting. The full menu also has soups, vegetables, desserts and more drinks that
-  // are not in the photos, so the bot says the team will confirm anything not listed. Phone and
+  // Business greeting.  Phone and
   // exact address are not set. Demo config: no tier set, so reservations are allowed; alerts go
   // to Ethan's second number while he screen-records from 014-325 0453.
   sun_thai: {
@@ -487,7 +486,14 @@ MAMA MEE
 Combo Seafood Chicken Meat Ball 133 RM26.90 (chef's rec, spicy); Chicken Meat Ball 130 RM18.90 (spicy); Seafood 131 RM22.90 (spicy); Fish Ball & Chicken Meat Ball 132 RM21.90 (spicy)
 
 Only call a dish a chef's recommendation if it is marked above. Do NOT call any other dish popular, a bestseller or a favourite. When asked for recommendations, suggest a few dishes neutrally by taste or type and ask what the customer likes.
-This menu does not list soups other than the ones above, vegetable dishes, desserts other than Mango Sticky Rice, or other drinks. If asked about something not listed, say the team will confirm what is available and the price. Do not invent dishes or prices.
+MORE DISHES AND DRINKS (names from the Foodpanda menu; in-store prices are NOT known, so quote NO price for any item in this block)
+Soup: Kaeng Som with egg 009
+Vegetables (stir-fried): Kailan with Oyster Sauce 030; Kailan with Salted Fish 031; Bean Sprouts with Oyster Sauce 032; Bean Sprouts with Salted Fish 033; Kangkung with Oyster Sauce 034; Kangkung with Salted Fish 035; Stir-Fried Mixed Vegetable 036; Stir-Fried Cabbage with Fish Sauce 037
+Desserts: Fresh Fruit Bowl 122; Thai Longcong 123; Red Bean Coconut Dessert 124; Rainbow Jelly 125; Mixed Fresh Fruit 128
+Drinks: Lime Juice 803; Pandan Drink 807; Lemongrass 806; Watermelon Juice 810; Orange Juice 811; Apple Juice 812; Carrot Juice 813; Pineapple Juice 814; Iced Lime Tea 809; Thai Logan 815; Pink Soda 821; Green Soda 822; Plum Soda 823; Passion Fruit Soda 824; Rose Sakura Soda 825; Coconut Ice Blended 831; Iced Coffee 860; Iced Chocolate 861; Chocolate Oreo Blended 832; Thai Vita Chocolate 853; Thai Vita Milk 854; Fanta 851; Coke 855; 100 Plus 856
+The full menu also has set meals, set with rice, omelettes and more fried rice and noodle dishes that are not listed here. If asked, say the team will confirm what is available and the price.
+For any item with no price above: say the team will confirm the price, never guess one. When totalling an order, add up only the priced items and say the team will confirm the final total.
+If asked about something not listed anywhere, say the team will confirm what is available and the price. Do not invent dishes or prices.
     `.trim(),
   },
 
